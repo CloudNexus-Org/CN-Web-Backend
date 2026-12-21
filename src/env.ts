@@ -10,5 +10,5 @@ if (result.error) {
   }
 } else if (process.env.NODE_ENV !== "production") {
   console.log(`[env] Loaded ${envPath}`);
-  console.log(`[env] SMTP_USER set: ${Boolean(process.env.SMTP_USER?.trim())}`);
+  console.log(`[env] RESEND_API_KEY set: ${Boolean(process.env.RESEND_API_KEY?.trim())}`);
 }

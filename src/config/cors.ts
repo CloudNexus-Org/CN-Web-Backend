@@ -1,10 +1,10 @@
 /** Comma-separated env entries, plus localhost ↔ 127.0.0.1 twin (avoids CORS "Failed to fetch" in dev). */
 export function buildCorsOrigins(): string[] {
   const raw = process.env.CORS_ORIGIN;
-  const bases = raw
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
+ const bases = (raw ?? "")
+   .split(",")
+   .map((s) => s.trim())
+   .filter(Boolean);
   const out = new Set<string>();
   for (const o of bases) {
     out.add(o);
