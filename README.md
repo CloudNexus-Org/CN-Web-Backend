@@ -62,16 +62,12 @@ PORT=4000
 # Allowed CORS Origins (Frontend URL)
 CORS_ORIGIN=http://localhost:3000
 
-# Admin 2FA Email SMTP Credentials (e.g., Gmail App Password)
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=465
-SMTP_SECURE=true
-SMTP_USER=your_email@gmail.com
-SMTP_PASS=your_gmail_app_password
-SMTP_FROM="Cloud Nexus <your_email@gmail.com>"
-
-# Security Flag (Keep false in production so OTP is sent strictly via email)
-ADMIN_OTP_EXPOSE_DEV_CODE=false
+# Resend transactional email settings
+RESEND_API_KEY=re_your_api_key
+# Development uses Resend's onboarding@resend.dev sender.
+# Production requires an address on a domain verified with Resend.
+EMAIL_FROM="Cloud Nexus <verified-sender@your-domain.com>"
+TO_EMAIL=hr@your-domain.com
 
 # Optional Chatbot Microservice URL
 CHATBOT_SERVICE_URL=http://localhost:8000
@@ -192,6 +188,7 @@ All endpoints are mounted in [`src/index.ts`](file:///c:/Users/Ritika%20Pankar/D
 | `GET /job-listings` | No | Public list of active job postings |
 | `POST /applications` | Optional JWT | Submit job application (`multipart/form-data` with `resume` file) |
 | `POST /contacts` | No | Submit public contact form |
+| `POST /api/product-enquiry` | No | Send a product enquiry for a hoodie or T-shirt to the configured HR email (max 5 per minute per IP) |
 | `GET /admin/applications` | Admin 2FA JWT | List all job applications |
 | `POST /admin/applications/:id/approve` | Admin 2FA JWT | Approve pending job application |
 | `DELETE /admin/applications/:id` | Admin 2FA JWT | Delete application |

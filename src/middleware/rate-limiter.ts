@@ -19,12 +19,12 @@ export class RateLimiter {
     this.cleanupInterval = setInterval(() => {
       this.cleanup();
     }, 60 * 1000);
+    this.cleanupInterval.unref();
   }
 
   private getKey(req: Request): string {
-    const visitorId = (req.body as { visitorId?: string } | undefined)
-      ?.visitorId;
-    return visitorId || req.ip || "unknown";
+    const userId = (req as Request & { userId?: string }).userId;
+    return userId || req.ip || "unknown";
   }
 
   private cleanup(): void {

@@ -27,6 +27,13 @@ export function errorHandler(
     method: req.method,
   });
 
+  if (err.type === "entity.parse.failed") {
+    res.status(400).json({
+      error: "Invalid JSON request body",
+    });
+    return;
+  }
+
   // Handle Mongoose duplicate key error (11000)
   if (err.code === 11000) {
     const field = Object.keys(err.keyPattern || {})[0] || "field";

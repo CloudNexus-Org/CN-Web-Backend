@@ -8,6 +8,9 @@ export type AppConfig = {
   mongodbUri: string;
   jwtSecret: string;
   corsOrigins: string[];
+  resendApiKey?: string;
+  emailFrom?: string;
+  toEmail?: string;
 };
 
 export function validateRequiredEnv(): void {
@@ -32,5 +35,8 @@ export function getAppConfig(): AppConfig {
     mongodbUri: (process.env.MONGODB_URI || process.env.DATABASE_URL || "mongodb://127.0.0.1:27017/cloudnexus") as string,
     jwtSecret: process.env.JWT_SECRET as string,
     corsOrigins: buildCorsOrigins(),
+    resendApiKey: process.env.RESEND_API_KEY?.trim() || undefined,
+    emailFrom: process.env.EMAIL_FROM?.trim() || undefined,
+    toEmail: process.env.TO_EMAIL?.trim() || undefined,
   };
 }

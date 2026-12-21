@@ -10,6 +10,7 @@ import blogRoutes from "./routes/blogs.js";
 import jobListingsPublicRoutes from "./routes/jobListingsPublic.js";
 import adminRoutes from "./routes/admin.js";
 import healthRoutes from "./routes/health.js";
+import productEnquiryRoutes from "./product-enquiry/product-enquiry.routes.js";
 
 export function createApp(): Express {
   const config = getAppConfig();
@@ -37,7 +38,7 @@ export function createApp(): Express {
   app.use("/blogs", blogRoutes);
   app.use("/job-listings", jobListingsPublicRoutes);
   app.use("/admin", adminRoutes);
-
+  app.use("/api/product-enquiry", productEnquiryRoutes);
   // Dev-only: serve files under /uploads from repo root (replace with S3 later)
   const uploadDir = path.join(process.cwd(), "uploads");
   app.use(
